@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>2026 找茶越野 苦茶組 33K</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans TC',sans-serif;background:#f0ede8;color:#1a1a18;min-height:100vh}
+
+/* ── Hero ── */
+.hero{background:#0F6E56;padding:28px 16px 0;color:#fff;position:relative}
+.hero-inner{max-width:420px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);color:#9FE1CB;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.8px;text-transform:uppercase}
+.hero h1{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:3px}
+.hero-sub{font-size:12px;color:#9FE1CB;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.stat{background:rgba(255,255,255,.12);border-radius:10px;padding:9px 4px;text-align:center}
+.stat-val{font-size:16px;font-weight:700;color:#fff;line-height:1}
+.stat-lbl{font-size:9px;color:#9FE1CB;margin-top:3px;letter-spacing:.3px}
+
+/* ── Tabs ── */
+.tab-bar{background:#0F6E56;padding:0 16px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:11px 14px;font-size:12px;font-weight:600;color:rgba(255,255,255,.6);cursor:pointer;border-bottom:2.5px solid transparent;letter-spacing:.3px;white-space:nowrap;transition:color .2s}
+.tab.active{color:#fff;border-bottom-color:#9FE1CB}
+.tab-content{display:none;padding-bottom:32px}
+.tab-content.active{display:block}
+
+/* ── Elev chart ── */
+.elev-wrap{background:#fff;padding:14px 14px 10px;border-bottom:1px solid #e8e5e0}
+.sec-lbl{font-size:10px;color:#999;font-weight:700;letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase}
+canvas{display:block;width:100%;height:80px}
+
+/* ── Pace control ── */
+.pace-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid #e8e5e0}
+.pace-text{font-size:13px;color:#555;flex:1}
+.pace-ctrl{display:flex;align-items:center;gap:8px}
+.pace-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid #1D9E75;background:#fff;color:#0F6E56;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:500}
+.pace-num{font-size:19px;font-weight:700;color:#0F6E56;min-width:38px;text-align:center}
+.pace-unit{font-size:11px;color:#999}
+
+/* ── CP Cards ── */
+.sec-header{font-size:10px;color:#888;font-weight:700;letter-spacing:.5px;padding:14px 16px 5px;text-transform:uppercase;background:#f0ede8}
+.cp{background:#fff;margin:0 10px 8px;border-radius:14px;overflow:hidden;border:1px solid #e8e5e0}
+.cp.warn-card{border-color:#F59E0B;border-width:1.5px}
+.cp-top{display:flex;align-items:center;gap:10px;padding:11px 13px}
+.dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;letter-spacing:.3px}
+.ds{background:#E1F5EE;color:#085041}
+.dc{background:#FEF3C7;color:#92400E}
+.df{background:#E6F1FB;color:#0C447C}
+.dw{background:#FFEDD5;color:#9A3412}
+.cp-name{font-size:13px;font-weight:600;flex:1;line-height:1.3}
+.cp-km{font-size:11px;color:#bbb;white-space:nowrap}
+.cp-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:7px 13px 10px;border-top:1px solid #f5f3f0}
+.gi{text-align:center}
+.gv{font-size:14px;font-weight:600}
+.gl{font-size:9px;color:#bbb;margin-top:2px;letter-spacing:.2px}
+.ga{color:#0F6E56}
+.gb{color:#DC2626}
+.supply-pills{display:flex;flex-wrap:wrap;gap:5px;padding:7px 13px 8px;border-top:1px solid #f5f3f0}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:600}
+.pe{background:#E1F5EE;color:#085041}
+.pg{background:#FEF3C7;color:#92400E}
+.pw{background:#EBF4FF;color:#0C447C}
+.cp-note{padding:5px 13px 8px;font-size:11px;border-top:1px solid #f5f3f0}
+.tag{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:600;margin-right:3px}
+.tg{background:#E1F5EE;color:#085041}
+.ta{background:#FEF3C7;color:#92400E}
+.tr{background:#FEE2E2;color:#991B1B}
+.cp-input-wrap{padding:7px 13px 11px;border-top:1px solid #f5f3f0}
+.cp-input-label{font-size:10px;color:#aaa;margin-bottom:4px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.cp-input{width:100%;padding:7px 10px;border:1px solid #ddd;border-radius:8px;font-size:12px;color:#1a1a18;background:#fafaf8;outline:none;font-family:inherit}
+.cp-input:focus{border-color:#1D9E75}
+
+/* ── Strategy settings ── */
+.settings-bar{background:#fff;border-bottom:1px solid #e8e5e0;padding:12px 16px}
+.settings-title{font-size:10px;color:#999;font-weight:700;letter-spacing:.5px;margin-bottom:10px;text-transform:uppercase}
+.settings-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.settings-row:last-child{margin-bottom:0}
+.settings-label{font-size:13px;color:#444;flex:1}
+.settings-ctrl{display:flex;align-items:center;gap:6px}
+.settings-btn{width:28px;height:28px;border-radius:50%;border:1px solid #ccc;background:#fff;color:#444;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.settings-val{font-size:14px;font-weight:700;color:#0F6E56;min-width:28px;text-align:center}
+.settings-unit{font-size:11px;color:#999}
+
+/* ── Strategy timeline ── */
+.strat-box{margin:0 10px 8px;background:#fff;border-radius:14px;border:1px solid #e8e5e0;overflow:hidden}
+.strat-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-bottom:1px solid #f5f3f0}
+.strat-title{font-size:13px;font-weight:600}
+.strat-count{font-size:11px;color:#888}
+.strat-body{padding:4px 0}
+.strat-row{display:flex;align-items:flex-start;gap:10px;padding:8px 13px;border-bottom:1px solid #f9f8f6}
+.strat-row:last-child{border-bottom:none}
+.strat-time{font-size:12px;font-weight:700;color:#0F6E56;min-width:40px;padding-top:1px}
+.strat-detail{font-size:12px;color:#333;flex:1;line-height:1.6}
+.strat-tag{display:inline-block;padding:1px 6px;border-radius:20px;font-size:10px;font-weight:600;margin-left:3px;vertical-align:middle}
+.st-e{background:#E1F5EE;color:#085041}
+.st-g{background:#FEF3C7;color:#92400E}
+.st-adj{background:#EEEDFE;color:#3C3489;font-size:9px}
+.st-close{background:#FEE2E2;color:#991B1B}
+
+/* ── Race info ── */
+.info-card{margin:0 10px 8px;background:#fff;border-radius:14px;border:1px solid #e8e5e0;overflow:hidden}
+.info-hdr{padding:11px 14px;border-bottom:1px solid #f5f3f0;display:flex;align-items:center;gap:8px}
+.info-hdr-icon{font-size:15px}
+.info-hdr-title{font-size:13px;font-weight:600;flex:1}
+.info-body{padding:10px 14px 12px}
+.info-row{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #f9f8f6;align-items:flex-start}
+.info-row:last-child{border-bottom:none}
+.info-lbl{font-size:11px;color:#999;min-width:64px;padding-top:2px;font-weight:600;letter-spacing:.2px}
+.info-val{font-size:12px;color:#1a1a18;flex:1;line-height:1.6}
+.info-val a{color:#0F6E56;text-decoration:none}
+.eq-table{width:100%;font-size:11px;border-collapse:collapse}
+.eq-table th{background:#f5f3f0;padding:5px 8px;text-align:left;font-size:10px;color:#888;font-weight:700;letter-spacing:.3px}
+.eq-table td{padding:5px 8px;border-bottom:1px solid #f5f3f0;color:#333;vertical-align:top}
+.eq-table tr:last-child td{border-bottom:none}
+.must{color:#0F6E56;font-weight:700}
+.suggest{color:#888}
+.warn-box{background:#FEF3C7;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:12px;color:#92400E;line-height:1.7;border:1px solid #F59E0B}
+.warn-box strong{font-weight:700}
+.close-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 12px}
+.close-item{background:#f5f3f0;border-radius:10px;padding:9px 10px}
+.close-name{font-size:11px;font-weight:700;color:#333;margin-bottom:3px}
+.close-time{font-size:18px;font-weight:700;color:#DC2626}
+.close-lbl{font-size:10px;color:#aaa;margin-top:2px}
+
+/* ── Weather ── */
+.wx-card{margin:0 10px 8px;background:#fff;border-radius:14px;border:1px solid #e8e5e0;overflow:hidden}
+.wx-hdr{background:#185FA5;padding:12px 14px;display:flex;align-items:center;gap:8px}
+.wx-hdr-title{font-size:13px;font-weight:600;color:#fff;flex:1}
+.wx-date{font-size:11px;color:#B5D4F4}
+.wx-body{padding:14px}
+.wx-main{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.wx-temp{font-size:42px;font-weight:700;color:#185FA5;line-height:1}
+.wx-info{flex:1}
+.wx-desc{font-size:14px;font-weight:600;color:#1a1a18;margin-bottom:3px}
+.wx-loc{font-size:11px;color:#888}
+.wx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.wx-item{background:#f0ede8;border-radius:8px;padding:8px 6px;text-align:center}
+.wx-item-val{font-size:14px;font-weight:700;color:#185FA5}
+.wx-item-lbl{font-size:9px;color:#888;margin-top:2px;letter-spacing:.3px;text-transform:uppercase}
+.wx-note{font-size:11px;color:#888;line-height:1.7;padding:8px;background:#EBF4FF;border-radius:8px}
+.wx-loading{padding:20px;text-align:center;color:#aaa;font-size:13px}
+
+/* ── Google Maps link ── */
+.map-btn{display:flex;align-items:center;gap:10px;margin:0 10px 8px;padding:12px 14px;border-radius:14px;border:1.5px solid #185FA5;color:#185FA5;font-size:13px;font-weight:600;text-decoration:none;background:#EBF4FF}
+.map-btn-sub{font-size:10px;color:#378ADD;margin-top:2px;font-weight:400}
+
+/* ── Sheet link ── */
+.sheet-btn{display:flex;align-items:center;gap:10px;margin:0 10px 8px;padding:12px 14px;border-radius:14px;border:1.5px solid #1D9E75;color:#0F6E56;font-size:13px;font-weight:600;text-decoration:none;background:#E1F5EE}
+.sheet-btn-sub{font-size:10px;color:#1D9E75;margin-top:2px;font-weight:400}
+
+.footer{padding:20px 16px 40px;text-align:center;font-size:11px;color:#bbb;line-height:2}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-inner">
+  <div class="badge">苦茶組 · 2026 找茶越野</div>
+  <h1>苦茶組 33K</h1>
+  <div class="hero-sub">2026年4月19日（日）06:00 起跑 · 坪林區公所</div>
+  <div class="stats">
+    <div class="stat"><div class="stat-val">36.1</div><div class="stat-lbl">公里</div></div>
+    <div class="stat"><div class="stat-val">1474</div><div class="stat-lbl">爬升 m</div></div>
+    <div class="stat"><div class="stat-val">50.9</div><div class="stat-lbl">EP</div></div>
+    <div class="stat"><div class="stat-val">14:30</div><div class="stat-lbl">關門</div></div>
+  </div>
+</div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <div class="tab active" onclick="switchTab('plan')">時程規劃</div>
+  <div class="tab" onclick="switchTab('supply')">補給策略</div>
+  <div class="tab" onclick="switchTab('race')">賽事資訊</div>
+  <div class="tab" onclick="switchTab('weather')">天氣 & 地點</div>
+</div>
+
+<!-- ═══ TAB 1: 時程規劃 ═══ -->
+<div id="tab-plan" class="tab-content active">
+  <div class="elev-wrap">
+    <div class="sec-lbl">高度剖面</div>
+    <canvas id="elev"></canvas>
+  </div>
+  <div class="pace-bar">
+    <div class="pace-text">調整你的配速</div>
+    <div class="pace-ctrl">
+      <button class="pace-btn" onclick="adj(-0.5)">−</button>
+      <span class="pace-num" id="pv">10.0</span>
+      <button class="pace-btn" onclick="adj(0.5)">+</button>
+      <span class="pace-unit">EPH</span>
+    </div>
+  </div>
+  <div class="sec-header">補給站時程預測</div>
+  <div id="cpl"></div>
+</div>
+
+<!-- ═══ TAB 2: 補給策略 ═══ -->
+<div id="tab-supply" class="tab-content">
+  <div class="settings-bar">
+    <div class="settings-title">補給頻率設定</div>
+    <div class="settings-row">
+      <div class="settings-label">電解質頻率</div>
+      <div class="settings-ctrl">
+        <button class="settings-btn" onclick="adjSet('elec',-5)">−</button>
+        <span class="settings-val" id="elec-val">30</span>
+        <button class="settings-btn" onclick="adjSet('elec',5)">+</button>
+        <span class="settings-unit">分鐘</span>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div class="settings-label">能量膠頻率</div>
+      <div class="settings-ctrl">
+        <button class="settings-btn" onclick="adjSet('gel',-5)">−</button>
+        <span class="settings-val" id="gel-val">60</span>
+        <button class="settings-btn" onclick="adjSet('gel',5)">+</button>
+        <span class="settings-unit">分鐘</span>
+      </div>
+    </div>
+  </div>
+  <div class="sec-header">智慧補給時間軸</div>
+  <div class="strat-box">
+    <div class="strat-hdr">
+      <div class="strat-title">完整補給排程</div>
+      <div class="strat-count" id="strat-summary"></div>
+    </div>
+    <div class="strat-body" id="strat-body"></div>
+  </div>
+  <div class="sec-header" style="margin-top:4px">補給說明</div>
+  <div class="info-card">
+    <div class="info-body">
+      <div class="info-row"><div class="info-lbl">電解質</div><div class="info-val">每 30 分補一次，優先在 CP / 水站執行，避免行進中拿取</div></div>
+      <div class="info-row"><div class="info-lbl">能量膠</div><div class="info-val">每 60 分補一次，若預計時間點前後 10 分鐘內有補給站，自動移至補給站</div></div>
+      <div class="info-row"><div class="info-lbl">水量建議</div><div class="info-val">苦茶組強制攜帶 ≥ 1L，W1 簡易水站（14.1km）僅供飲水不提供補給</div></div>
+      <div class="info-row" style="border:none"><div class="info-lbl">強制卡路里</div><div class="info-val">≥ 200 kcal 自備補給品（強制裝備）</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 3: 賽事資訊 ═══ -->
+<div id="tab-race" class="tab-content">
+  <div class="sec-header">關門時間</div>
+  <div class="info-card">
+    <div class="close-grid">
+      <div class="close-item">
+        <div class="close-name">CP2 碧山派出所</div>
+        <div class="close-time">10:30</div>
+        <div class="close-lbl">17.7km · 爬升 937m</div>
+      </div>
+      <div class="close-item">
+        <div class="close-name">終點關門</div>
+        <div class="close-time">14:30</div>
+        <div class="close-lbl">苦茶組 8.5 小時限時</div>
+      </div>
+    </div>
+    <div style="padding:0 14px 12px">
+      <div class="warn-box"><strong>⚠ 重要</strong>：10:30 前未抵達 CP2（17.7km），將依規定回收至會場並判定未完賽。請確保配速能在此時間前通過。</div>
+    </div>
+  </div>
+
+  <div class="sec-header">補給站資訊</div>
+  <div class="info-card">
+    <div class="info-body" style="padding:8px 14px 12px">
+      <table class="eq-table">
+        <tr><th>代號</th><th>地點</th><th>累計里程</th><th>爬升</th><th>補給</th></tr>
+        <tr><td class="must">CP1</td><td>黃櫸皮寮福德宮</td><td>6.1km</td><td>192m</td><td>補給+水</td></tr>
+        <tr><td>W1</td><td>直潭福德宮</td><td>14.1km</td><td>537m</td><td>水站</td></tr>
+        <tr><td class="must">CP2</td><td>碧山派出所</td><td>17.7km</td><td>937m</td><td>補給+水</td></tr>
+        <tr><td class="must">CP3</td><td>崩山坑路</td><td>29.3km</td><td>1528m</td><td>補給+水</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-header">接駁資訊</div>
+  <div class="info-card">
+    <div class="info-body">
+      <div class="info-row"><div class="info-lbl">A班（苦茶專車）</div><div class="info-val">台北車站東三門 → 坪林 <strong>04:40</strong> 出發</div></div>
+      <div class="info-row"><div class="info-lbl">B班</div><div class="info-val">台北車站東三門 → 坪林 <strong>06:00</strong> 出發</div></div>
+      <div class="info-row"><div class="info-lbl">D班</div><div class="info-val">板橋車站 → 坪林 <strong>06:00</strong> 出發</div></div>
+      <div class="info-row" style="border:none"><div class="info-lbl">回程</div><div class="info-val">坪林國中 → 台北車站 <strong>14:00</strong> 開始接駁</div></div>
+    </div>
+  </div>
+
+  <div class="sec-header">強制裝備 苦茶組33K</div>
+  <div class="info-card">
+    <div class="info-body" style="padding:8px 14px 12px">
+      <table class="eq-table">
+        <tr><th>裝備</th><th>要求</th></tr>
+        <tr><td>雙肩越野背包</td><td class="must">強制</td></tr>
+        <tr><td>號碼布（含晶片）</td><td class="must">強制</td></tr>
+        <tr><td>手機 + 載入路線導航</td><td class="must">強制</td></tr>
+        <tr><td>行動電源</td><td class="must">強制</td></tr>
+        <tr><td>環保杯 + 環保餐具</td><td class="must">強制（不提供免洗）</td></tr>
+        <tr><td>水壺或水袋</td><td class="must">≥ 1L</td></tr>
+        <tr><td>補給品</td><td class="must">≥ 200 kcal</td></tr>
+        <tr><td>越野鞋</td><td class="must">強制</td></tr>
+        <tr><td>緊急醫藥包</td><td class="suggest">建議</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-header">其他注意</div>
+  <div class="info-card">
+    <div class="info-body">
+      <div class="info-row"><div class="info-lbl">賽後餐食</div><div class="info-val">完賽提供，請自備餐具，不提供一次性餐具</div></div>
+      <div class="info-row"><div class="info-lbl">緊急聯絡</div><div class="info-val">0932-054-080（緊急事件才撥）</div></div>
+      <div class="info-row" style="border:none"><div class="info-lbl">棄賽</div><div class="info-val">務必告知志工，大會有嚴格名單管制</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 4: 天氣 & 地點 ═══ -->
+<div id="tab-weather" class="tab-content">
+  <div class="sec-header">賽事地點</div>
+  <a href="https://maps.google.com/?q=新北市坪林區坪林街101號" target="_blank" class="map-btn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#185FA5"/></svg>
+    <div><div>新北市坪林區公所前廣場</div><div class="map-btn-sub">坪林區坪林街 101 號 · 點擊開啟 Google Maps</div></div>
+  </a>
+
+  <div class="sec-header">停車資訊</div>
+  <div class="info-card">
+    <div class="info-body">
+      <div class="info-row"><div class="info-lbl">P1</div><div class="info-val">國中側門停車場</div></div>
+      <div class="info-row"><div class="info-lbl">P2</div><div class="info-val">茶業博物館旁停車場</div></div>
+      <div class="info-row"><div class="info-lbl">P3</div><div class="info-val">水柳腳立體停車場（付費）</div></div>
+      <div class="info-row" style="border:none"><div class="info-lbl">P4</div><div class="info-val">水管渡坑停車場</div></div>
+    </div>
+  </div>
+
+  <div class="sec-header">賽事當天天氣</div>
+  <div class="wx-card">
+    <div class="wx-hdr">
+      <div class="wx-hdr-title">坪林 · 2026年4月19日</div>
+      <div class="wx-date">起跑 06:00</div>
+    </div>
+    <div class="wx-body" id="wx-body">
+      <div style="padding:14px">
+        <div class="wx-main" style="margin-bottom:12px">
+          <div style="font-size:13px;color:#333;line-height:1.8">
+            賽事日期 <strong>2026年4月19日</strong>（日）<br>
+            地點：新北市坪林區，海拔約 180–710m
+          </div>
+        </div>
+        <a href="https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=6600300" target="_blank"
+           style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#EBF4FF;border:1.5px solid #185FA5;text-decoration:none;margin-bottom:10px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="#185FA5" opacity=".15"/>
+            <path d="M12 6v6l4 2" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#185FA5">查看坪林鄉天氣預報</div>
+            <div style="font-size:11px;color:#378ADD;margin-top:2px">中央氣象署官方預報 · 點擊開啟</div>
+          </div>
+        </a>
+        <a href="https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=NEW_TAIPEI" target="_blank"
+           style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#f5f3f0;border:1px solid #ddd;text-decoration:none;margin-bottom:10px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 12h18M3 6h18M3 18h18" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#444">新北市各鄉鎮天氣</div>
+            <div style="font-size:11px;color:#999;margin-top:2px">中央氣象署 · 新北市天氣總覽</div>
+          </div>
+        </a>
+        <div class="wx-note">
+          <strong>坪林山區特性</strong>：位於北宜交界，天氣變化快，早晨常有霧氣。<br>
+          4月為春季，注意午後對流雨，建議賽前一天再確認最新預報。<br>
+          山徑濕滑時請放慢下坡速度，尤其 CP3 後段下坡落差大。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-header">公車資訊</div>
+  <div class="info-card">
+    <div class="info-body">
+      <div class="info-row"><div class="info-lbl">923線</div><div class="info-val">新店捷運站 → 坪林總站（經國道5號）</div></div>
+      <div class="info-row"><div class="info-lbl">綠12線</div><div class="info-val">新店捷運總站 → 坪林總站（經台9線）</div></div>
+      <div class="info-row" style="border:none"><div class="info-lbl">9028</div><div class="info-val">大坪林捷運 → 坪林國中站（經國道五號）</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  EK = 58.1 · EP = 50.9 · 下降 1434m · 由 GPX 自動產生
+</div>
+
+<script>
+const SEGS=[
+  {name:"CP1 黃櫸皮寮福德宮",km:6.1,seg_km:6.1,up:192,down:180,ep:8.02,main:8.02,desc:"補給站 + 飲水",is_cp:true,is_finish:false,has_water:true,is_warn:false},
+  {name:"W1 直潭福德宮（水站）",km:14.1,seg_km:8.0,up:345,down:160,ep:11.45,main:11.45,desc:"僅供飲水",is_cp:false,is_finish:false,has_water:true,is_warn:false},
+  {name:"CP2 碧山派出所",km:17.7,seg_km:3.6,up:408,down:100,ep:7.68,main:7.68,desc:"補給站 + 飲水 ⏰ 10:30關門",is_cp:true,is_finish:false,has_water:true,is_warn:true},
+  {name:"33K 信物領取",km:22.0,seg_km:4.3,up:280,down:120,ep:7.1,main:7.1,desc:"領取信物",is_cp:false,is_finish:false,has_water:false,is_warn:false},
+  {name:"CP3 崩山坑路",km:29.3,seg_km:7.3,up:591,down:380,ep:13.21,main:13.21,desc:"補給站 + 飲水",is_cp:true,is_finish:false,has_water:true,is_warn:false},
+  {name:"FINISH 終點",km:36.1,seg_km:6.8,up:263,down:494,ep:9.43,main:9.43,desc:"完賽！",is_cp:false,is_finish:true,has_water:false,is_warn:false}
+];
+const ELEV=[188,190,240,200,187,180,173,198,187,219,181,172,169,193,251,293,230,189,221,215,210,188,180,179,210,259,263,199,206,187,216,197,198,249,280,331,372,411,407,459,442,430,457,477,477,497,553,567,563,580,562,622,654,693,668,662,634,625,646,645,694,681,679,625,581,537,442,382,364,406,435,482,529,570,572,544,487,412,378,305,230];
+const SF=6.0;
+const CUTOFF_CP2_MINS=4.5*60; // 10:30 = 4.5hrs after 06:00
+const CUTOFF_FINISH_MINS=8.5*60;
+let pace=10.0;
+let elecMin=30;
+let gelMin=60;
+const userNotes={};
+
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach((el,i)=>{
+    const ids=['plan','supply','race','weather'];
+    el.classList.toggle('active',ids[i]===t);
+  });
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+
+}
+
+function adj(d){pace=Math.round((pace+d)*10)/10;if(pace<3)pace=3;if(pace>20)pace=20;document.getElementById('pv').textContent=pace.toFixed(1);render();}
+function adjSet(type,d){
+  if(type==='elec'){elecMin=Math.max(10,Math.min(90,elecMin+d));document.getElementById('elec-val').textContent=elecMin;}
+  else{gelMin=Math.max(20,Math.min(120,gelMin+d));document.getElementById('gel-val').textContent=gelMin;}
+  renderStrategy();
+}
+
+function fmtTime(fh){const t=SF+fh,h=Math.floor(t)%24,m=Math.round((t-Math.floor(t))*60);return String(h).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+
+function calcArrivalMins(){
+  let cum=0;
+  return SEGS.map(s=>{cum+=s.main;return(cum/pace)*60;});
+}
+
+function buildSupplyPlan(arrMins){
+  const totalMins=arrMins[arrMins.length-1];
+  const cpPoints=SEGS.map((s,i)=>({name:s.name,mins:arrMins[i],is_cp:s.is_cp,has_water:s.has_water})).filter(c=>c.is_cp||c.has_water);
+  const SNAP=10;
+  function snapToCP(rawMins){
+    let best=null,bestDiff=SNAP+1;
+    cpPoints.forEach(cp=>{const diff=Math.abs(cp.mins-rawMins);if(diff<=SNAP&&diff<bestDiff){bestDiff=diff;best=cp;}});
+    return best?{...best,snapped:true}:{mins:rawMins,snapped:false,name:null};
+  }
+  const allEvents=[];
+  for(let t=elecMin;t<=totalMins+5;t+=elecMin){const s=snapToCP(t);allEvents.push({type:'elec',mins:s.snapped?s.mins:t,label:'電解質',cpName:s.snapped?s.name:null,snapped:s.snapped});}
+  for(let t=gelMin;t<=totalMins+5;t+=gelMin){const s=snapToCP(t);allEvents.push({type:'gel',mins:s.snapped?s.mins:t,label:'能量膠',cpName:s.snapped?s.name:null,snapped:s.snapped});}
+  allEvents.sort((a,b)=>a.mins-b.mins);
+  const merged=[];
+  allEvents.forEach(ev=>{
+    const last=merged[merged.length-1];
+    if(last&&Math.abs(last.mins-ev.mins)<=2&&last.cpName===ev.cpName){
+      last.types=last.types||[last.type];last.types.push(ev.type);
+      last.labels=(last.labels||[last.label]).concat([ev.label]);
+    }else merged.push({...ev,types:[ev.type],labels:[ev.label]});
+  });
+  return merged.filter(e=>e.mins<=totalMins+2);
+}
+
+function render(){
+  const arrMins=calcArrivalMins();
+  let cumEP=0;
+  const plan=buildSupplyPlan(arrMins);
+  document.getElementById('cpl').innerHTML=SEGS.map((s,i)=>{
+    cumEP+=s.main;
+    const hrs=cumEP/pace;
+    const arrive=fmtTime(hrs);
+    const arrM=arrMins[i];
+    const isClose=(s.is_warn&&arrM>CUTOFF_CP2_MINS)||(s.is_finish&&arrM>CUTOFF_FINISH_MINS);
+    const dc=s.is_finish?'df':s.is_warn?'dw':'dc';
+    const dl=s.is_finish?'F':s.is_warn?'!':'CP';
+    const atThis=plan.filter(e=>e.cpName===s.name);
+    const pillsHtml=atThis.length?'<div class="supply-pills">'+atThis.map(e=>(e.types||[e.type]).map(t=>`<span class="pill ${t==='elec'?'pe':'pg'}">${t==='elec'?'電解質':'能量膠'}</span>`).join('')).join('')+'</div>':'';
+    const noteHtml=s.desc?`<div class="cp-note"><span class="tag ${s.is_warn?'tr':s.is_finish?'tg':'tg'}">${s.desc}</span>${isClose?'<span class="tag tr" style="margin-left:4px">⚠ 超時風險</span>':''}</div>`:'';
+    const noteId=`note-${i}`;
+    const savedNote=userNotes[i]||'';
+    return `<div class="cp${s.is_warn?' warn-card':''}">
+      <div class="cp-top">
+        <div class="dot ${dc}">${dl}</div>
+        <div class="cp-name">${s.name}</div>
+        <div class="cp-km">${s.km.toFixed(1)}k</div>
+      </div>
+      <div class="cp-grid">
+        <div class="gi"><div class="gv">${s.up}m</div><div class="gl">爬升</div></div>
+        <div class="gi"><div class="gv">${s.main.toFixed(1)}</div><div class="gl">分段EP</div></div>
+        <div class="gi"><div class="gv ${isClose?'gb':'ga'}">${arrive}</div><div class="gl">預計抵達</div></div>
+      </div>
+      ${pillsHtml}${noteHtml}
+      <div class="cp-input-wrap">
+        <div class="cp-input-label">我的補給備註</div>
+        <input class="cp-input" id="${noteId}" type="text" placeholder="帶什麼、做什麼…" value="${savedNote}" oninput="saveNote(${i},this.value)">
+      </div>
+    </div>`;
+  }).join('');
+  renderStrategy();
+}
+
+function renderStrategy(){
+  const arrMins=calcArrivalMins();
+  const plan=buildSupplyPlan(arrMins);
+  let ec=0,gc=0;
+  plan.forEach(e=>{const t=e.types||[e.type];if(t.includes('elec'))ec++;if(t.includes('gel'))gc++;});
+  document.getElementById('strat-summary').textContent=`電解質×${ec}  能量膠×${gc}`;
+  document.getElementById('strat-body').innerHTML=plan.map(e=>{
+    const types=e.types||[e.type];
+    const labels=e.labels||[e.label];
+    const timeStr=fmtTime(e.mins/60);
+    const pillStr=types.map((t,ti)=>`<span class="strat-tag ${t==='elec'?'st-e':'st-g'}">${labels[ti]}</span>`).join(' ');
+    const locStr=e.snapped&&e.cpName?`<span class="strat-tag st-adj">移至 ${e.cpName.split(' ')[0]}</span>`:'';
+    const detail=e.snapped&&e.cpName?`在 ${e.cpName} ${pillStr} ${locStr}`:`行進中 ${pillStr}`;
+    return `<div class="strat-row"><div class="strat-time">${timeStr}</div><div class="strat-detail">${detail}</div></div>`;
+  }).join('');
+}
+
+function saveNote(idx,val){userNotes[idx]=val;}
+
+function drawElev(){
+  const c=document.getElementById('elev');
+  if(!c)return;
+  const dpr=window.devicePixelRatio||1;
+  c.width=c.offsetWidth*dpr;c.height=80*dpr;
+  const ctx=c.getContext('2d'),w=c.width,h=c.height,p=4*dpr;
+  const mn=Math.min(...ELEV),mx=Math.max(...ELEV);
+  const xs=ELEV.map((_,i)=>p+i*(w-p*2)/(ELEV.length-1));
+  const ys=ELEV.map(e=>h-p-(e-mn)/(mx-mn)*(h-p*2));
+  ctx.beginPath();ctx.moveTo(xs[0],ys[0]);
+  xs.slice(1).forEach((x,i)=>ctx.lineTo(x,ys[i+1]));
+  ctx.lineTo(xs[xs.length-1],h);ctx.lineTo(xs[0],h);ctx.closePath();
+  ctx.fillStyle='#E1F5EE';ctx.fill();
+  ctx.beginPath();ctx.moveTo(xs[0],ys[0]);
+  xs.slice(1).forEach((x,i)=>ctx.lineTo(x,ys[i+1]));
+  ctx.strokeStyle='#1D9E75';ctx.lineWidth=2*dpr;ctx.stroke();
+  // CP dots
+  const cpKms=[6.1,14.1,17.7,22.0,29.3,36.1];
+  cpKms.forEach(km=>{
+    const xi=Math.round(km/36.1*(ELEV.length-1));
+    if(xi>=0&&xi<xs.length){ctx.beginPath();ctx.arc(xs[xi],ys[xi],3.5*dpr,0,Math.PI*2);ctx.fillStyle='#0F6E56';ctx.fill();}
+  });
+  // Cutoff marker at 17.7km
+  const ci=Math.round(17.7/36.1*(ELEV.length-1));
+  ctx.beginPath();ctx.arc(xs[ci],ys[ci],4*dpr,0,Math.PI*2);ctx.fillStyle='#DC2626';ctx.fill();
+}
+
+// 天氣改為直接連結中央氣象署，不需要 API
+
+window.addEventListener('load',()=>{drawElev();render();});
+window.addEventListener('resize',()=>{drawElev();});
+</script>
+</body></html>
